@@ -354,21 +354,16 @@ async function renderHeader(themeName) {
   const textContent = `${rawName}${config.role}${config.location}`;
   const fontCss = await fontCssForText(textContent);
 
-  // Portrait 40x40 on left (x=36, y=30, cell=7.5, step=9 -> 360px)
-  let portraitSvg = "";
-  for (let y = 0; y < 40; y += 1) {
-    for (let x = 0; x < 40; x += 1) {
-      const rawLvl = portraitGrid[y][x];
-      const lvl = rawLvl === 0 ? 0 : themeName === "dark" ? 7 - rawLvl : rawLvl;
-      const fill = lvl === 0 ? t.squares[0] : t.portraitShades[lvl];
-      const delay = ((x + y) * 0.018).toFixed(2);
-      const cls = lvl === 0 ? "px-bg" : "px-fg";
-      portraitSvg += `<rect class="${cls}" x="${36 + x * 9}" y="${30 + y * 9}" width="7.5" height="7.5" rx="2" fill="${fill}" style="animation-delay:${delay}s" />`;
-    }
+  let giphyBase64 = "";
+  try {
+    const gifBuf = await fs.readFile(path.join(rootDir, "giphy.gif"));
+    giphyBase64 = gifBuf.toString("base64");
+  } catch {
+    giphyBase64 = "";
   }
 
-  // Name grid on right (x=440..1240 -> 800px max width)
-  const startX = 440;
+  // Name grid on left (x=40..840 -> 800px max width)
+  const startX = 40;
   const maxW = 800;
   const rowsPerLine = 7;
   const lineCols = lines.map((ln) => ln.length * 6 - 1);
@@ -414,6 +409,26 @@ async function renderHeader(themeName) {
     }
   });
 
+  // Right side: giphy.gif (x=884, y=30, 360x360 rounded square)
+  let rightVisualSvg = "";
+  if (giphyBase64) {
+    rightVisualSvg = `
+      <rect x="884" y="30" width="360" height="360" rx="14" fill="${t.cardInner}" stroke="${t.border}" stroke-width="1.5" />
+      <image href="data:image/gif;base64,${giphyBase64}" x="886" y="32" width="356" height="356" preserveAspectRatio="xMidYMid slice" clip-path="url(#gif-clip)" />
+    `;
+  } else {
+    for (let y = 0; y < 40; y += 1) {
+      for (let x = 0; x < 40; x += 1) {
+        const rawLvl = portraitGrid[y][x];
+        const lvl = rawLvl === 0 ? 0 : themeName === "dark" ? 7 - rawLvl : rawLvl;
+        const fill = lvl === 0 ? t.squares[0] : t.portraitShades[lvl];
+        const delay = ((x + y) * 0.018).toFixed(2);
+        const cls = lvl === 0 ? "px-bg" : "px-fg";
+        rightVisualSvg += `<rect class="${cls}" x="${884 + x * 9}" y="${30 + y * 9}" width="7.5" height="7.5" rx="2" fill="${fill}" style="animation-delay:${delay}s" />`;
+      }
+    }
+  }
+
   const roleY = lines.length > 1 ? 316 : 272;
   const locY = lines.length > 1 ? 348 : 312;
   const sqY = lines.length > 1 ? 374 : 342;
@@ -446,23 +461,26 @@ async function renderHeader(themeName) {
       <clipPath id="name-clip">
         <rect x="${startX}" y="${startY}" width="${gridW}" height="${totalGridH}" rx="4" />
       </clipPath>
+      <clipPath id="gif-clip">
+        <rect x="886" y="32" width="356" height="356" rx="12" />
+      </clipPath>
       <linearGradient id="sweep-grad" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0%" stop-color="${t.text}" stop-opacity="0" />
         <stop offset="50%" stop-color="${t.text}" stop-opacity="0.7" />
         <stop offset="100%" stop-color="${t.text}" stop-opacity="0" />
       </linearGradient>
     </defs>
-    ${portraitSvg}
     ${nameGridSvg}
     <g clip-path="url(#name-clip)">
       <rect class="sweep-bar" x="${startX}" y="${startY - 10}" width="120" height="${totalGridH + 20}" fill="url(#sweep-grad)" />
     </g>
-    <text class="text" x="440" y="${roleY}" font-size="22" font-weight="700">${esc(config.role)}</text>
-    <text class="sub" x="440" y="${locY}" font-size="16">${esc(config.location)} · @${esc(config.username)}</text>
-    <rect x="440" y="${sqY}" width="12" height="12" rx="2" fill="${t.squares[1]}" />
-    <rect x="458" y="${sqY}" width="12" height="12" rx="2" fill="${t.squares[2]}" />
-    <rect x="476" y="${sqY}" width="12" height="12" rx="2" fill="${t.squares[3]}" />
-    <rect x="494" y="${sqY}" width="12" height="12" rx="2" fill="${t.squares[4]}" />
+    <text class="text" x="${startX}" y="${roleY}" font-size="22" font-weight="700">${esc(config.role)}</text>
+    <text class="sub" x="${startX}" y="${locY}" font-size="16">${esc(config.location)} · @${esc(config.username)}</text>
+    <rect x="${startX}" y="${sqY}" width="12" height="12" rx="2" fill="${t.squares[1]}" />
+    <rect x="${startX + 18}" y="${sqY}" width="12" height="12" rx="2" fill="${t.squares[2]}" />
+    <rect x="${startX + 36}" y="${sqY}" width="12" height="12" rx="2" fill="${t.squares[3]}" />
+    <rect x="${startX + 54}" y="${sqY}" width="12" height="12" rx="2" fill="${t.squares[4]}" />
+    ${rightVisualSvg}
   `;
 
   return svgShell({ width: 1280, height: 420, themeName, fontCss, extraCss, body });
