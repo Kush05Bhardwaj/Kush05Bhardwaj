@@ -358,7 +358,8 @@ async function renderHeader(themeName) {
   let portraitSvg = "";
   for (let y = 0; y < 40; y += 1) {
     for (let x = 0; x < 40; x += 1) {
-      const lvl = portraitGrid[y][x];
+      const rawLvl = portraitGrid[y][x];
+      const lvl = rawLvl === 0 ? 0 : themeName === "dark" ? 7 - rawLvl : rawLvl;
       const fill = lvl === 0 ? t.squares[0] : t.portraitShades[lvl];
       const delay = ((x + y) * 0.018).toFixed(2);
       const cls = lvl === 0 ? "px-bg" : "px-fg";
