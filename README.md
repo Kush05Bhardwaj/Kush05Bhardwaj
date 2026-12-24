@@ -1,4 +1,6 @@
-<div align="center">
+<table width="100%">
+  <tr>
+    <td align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg" />
@@ -90,4 +92,6 @@
   <img alt="git push origin main — Everything up-to-date" src="profile/cards/footer-dark.svg" width="100%" />
 </picture>
 
-</div>
+    </td>
+  </tr>
+</table>

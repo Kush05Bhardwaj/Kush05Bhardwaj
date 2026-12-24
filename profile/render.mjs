@@ -892,7 +892,9 @@ function linkedPic(href, name, alt, width) {
   return `<a href="${esc(href)}">${pic(name, alt, width)}</a>`;
 }
 
-const readme = `<div align="center">
+const readme = `<table width="100%">
+  <tr>
+    <td align="center">
 
 ${pic("header", `${config.headerName} — ${config.role}`, "100%")}
 
@@ -917,7 +919,9 @@ ${config.links.map((l, i) => linkedPic(l.url, `link-${i}`, l.label, "23%")).join
 
 ${pic("footer", "git push origin main — Everything up-to-date", "100%")}
 
-</div>
+    </td>
+  </tr>
+</table>
 `;
 
 await fs.writeFile(path.join(rootDir, "README.md"), readme, "utf8");
