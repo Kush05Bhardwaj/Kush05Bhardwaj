@@ -409,12 +409,11 @@ async function renderHeader(themeName) {
     }
   });
 
-  // Right side: giphy.gif (x=884, y=30, 360x360 rounded square)
+  // Right side: giphy.gif (x=884, y=30, 360x360)
   let rightVisualSvg = "";
   if (giphyBase64) {
     rightVisualSvg = `
-      <rect x="884" y="30" width="360" height="360" rx="14" fill="${t.cardInner}" stroke="${t.border}" stroke-width="1.5" />
-      <image href="data:image/gif;base64,${giphyBase64}" x="886" y="32" width="356" height="356" preserveAspectRatio="xMidYMid slice" clip-path="url(#gif-clip)" />
+      <image href="data:image/gif;base64,${giphyBase64}" x="886" y="32" width="356" height="356" preserveAspectRatio="xMidYMid meet" />
     `;
   } else {
     for (let y = 0; y < 40; y += 1) {
