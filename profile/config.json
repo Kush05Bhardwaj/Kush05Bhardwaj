@@ -1,0 +1,115 @@
+{
+  "username": "Kush05Bhardwaj",
+  "headerName": "Kushagra Bhardwaj",
+  "role": "AI & Full Stack Developer · CPO & Tech Lead @ eOzka",
+  "location": "Gurugram, India",
+  "about": [
+    {
+      "hash": "a91e2c",
+      "message": "architecting Kelvin, a modular security assessment platform",
+      "date": "NOW"
+    },
+    {
+      "hash": "c83f41",
+      "message": "building eOzka's distributed infrastructure & engineering ecosystem",
+      "date": "2026"
+    },
+    {
+      "hash": "d51a08",
+      "message": "deployed GHOST-NODE, my self-hosted homelab infrastructure",
+      "date": "2026"
+    },
+    {
+      "hash": "f42c91",
+      "message": "created Alisa, a personal AI companion with voice, memory & personality",
+      "date": "2025–26"
+    },
+    {
+      "hash": "e20b65",
+      "message": "experimented with local LLMs, RAG & offline AI assistants",
+      "date": "2025–26"
+    },
+    {
+      "message": "started the journey: code, break, debug, repeat",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "Go",
+    "Rust",
+    "C++",
+    "React",
+    "Next.js",
+    "Three.js",
+    "Tailwind CSS",
+    "Vite",
+    "Node.js",
+    "Express",
+    "FastAPI",
+    "Flask",
+    "PostgreSQL",
+    "MongoDB",
+    "Redis",
+    "SQLite",
+    "PyTorch",
+    "Scikit-learn",
+    "Ollama",
+    "Docker",
+    "GitHub Actions"
+  ],
+  "projects": [
+    {
+      "name": "Kelvin",
+      "url": "https://github.com/Kush05Bhardwaj?tab=repositories",
+      "description": "Modular Go security control plane with anti-SSRF, Redis & rootless OCI workers.",
+      "language": "Go",
+      "tags": ["Security", "OCI", "PostgreSQL"]
+    },
+    {
+      "name": "ALISA",
+      "url": "https://github.com/Kush05Bhardwaj/Alisa-AI_Local_LLM_Desktop_Companion",
+      "description": "Offline-first multimodal AI companion with Ollama, Whisper & 3D VRM avatar.",
+      "language": "Python",
+      "tags": ["Ollama", "FastAPI", "Three.js"]
+    },
+    {
+      "name": "Finance Analyzer",
+      "url": "https://github.com/Kush05Bhardwaj?tab=repositories",
+      "description": "ML bank statement pipeline with UPI extraction, K-Means & Ridge forecasting.",
+      "language": "Python",
+      "tags": ["Scikit-learn", "FastAPI", "Next.js"]
+    },
+    {
+      "name": "AIris Security",
+      "url": "https://github.com/Kush05Bhardwaj/AIris-Security_AI-Powered-Vulnerability-Scanner",
+      "description": "Parallel Nmap/Nikto/SSLScan scanner with hybrid Random Forest + NLP scoring.",
+      "language": "Python",
+      "tags": ["Security", "ML", "MongoDB"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/Kush05Bhardwaj"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://linkedin.com/in/Kush05Bhardwaj"
+    },
+    {
+      "label": "Instagram",
+      "icon": "instagram",
+      "url": "https://instagram.com/Kush05Bhardwaj"
+    },
+    {
+      "label": "Email",
+      "icon": "mail",
+      "url": "mailto:kush2012bhardwaj@gmail.com"
+    }
+  ]
+}
