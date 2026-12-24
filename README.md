@@ -68,15 +68,15 @@
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-0-light.svg" />
   <img alt="GitHub" src="profile/cards/link-0-dark.svg" width="23%" />
 </picture></a>
-<a href="https://linkedin.com/in/Kush05Bhardwaj"><picture>
+<a href="https://www.linkedin.com/in/kush2012bhardwaj/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg" />
   <img alt="LinkedIn" src="profile/cards/link-1-dark.svg" width="23%" />
 </picture></a>
-<a href="https://instagram.com/Kush05Bhardwaj"><picture>
+<a href="https://kush05bhardwaj.vercel.app"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg" />
-  <img alt="Instagram" src="profile/cards/link-2-dark.svg" width="23%" />
+  <img alt="Portfolio" src="profile/cards/link-2-dark.svg" width="23%" />
 </picture></a>
 <a href="mailto:kush2012bhardwaj@gmail.com"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg" />
