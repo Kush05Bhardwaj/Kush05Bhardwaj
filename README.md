@@ -21,12 +21,12 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg" />
-  <img alt="GitHub stats" src="profile/cards/stats-dark.svg" width="49%" />
+  <img alt="GitHub stats" src="profile/cards/stats-dark.svg" width="49.6%" />
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg" />
-  <img alt="Most used languages" src="profile/cards/languages-dark.svg" width="49%" />
+  <img alt="Most used languages" src="profile/cards/languages-dark.svg" width="49.6%" />
 </picture>
 
 <picture>
@@ -44,44 +44,44 @@
 <a href="https://github.com/Kush05Bhardwaj?tab=repositories"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-0-light.svg" />
-  <img alt="Kelvin" src="profile/cards/project-0-dark.svg" width="49%" />
+  <img alt="Kelvin" src="profile/cards/project-0-dark.svg" width="49.6%" />
 </picture></a>
 <a href="https://github.com/Kush05Bhardwaj/Alisa-AI_Local_LLM_Desktop_Companion"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg" />
-  <img alt="ALISA" src="profile/cards/project-1-dark.svg" width="49%" />
+  <img alt="ALISA" src="profile/cards/project-1-dark.svg" width="49.6%" />
 </picture></a>
 
 <a href="https://github.com/Kush05Bhardwaj?tab=repositories"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg" />
-  <img alt="Finance Analyzer" src="profile/cards/project-2-dark.svg" width="49%" />
+  <img alt="Finance Analyzer" src="profile/cards/project-2-dark.svg" width="49.6%" />
 </picture></a>
 <a href="https://github.com/Kush05Bhardwaj/AIris-Security_AI-Powered-Vulnerability-Scanner"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg" />
-  <img alt="AIris Security" src="profile/cards/project-3-dark.svg" width="49%" />
+  <img alt="AIris Security" src="profile/cards/project-3-dark.svg" width="49.6%" />
 </picture></a>
 
 <a href="https://github.com/Kush05Bhardwaj"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-0-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-0-light.svg" />
-  <img alt="GitHub" src="profile/cards/link-0-dark.svg" width="23%" />
+  <img alt="GitHub" src="profile/cards/link-0-dark.svg" width="24.4%" />
 </picture></a>
 <a href="https://www.linkedin.com/in/kush2012bhardwaj/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg" />
-  <img alt="LinkedIn" src="profile/cards/link-1-dark.svg" width="23%" />
+  <img alt="LinkedIn" src="profile/cards/link-1-dark.svg" width="24.4%" />
 </picture></a>
 <a href="https://kush05bhardwaj.vercel.app"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg" />
-  <img alt="Portfolio" src="profile/cards/link-2-dark.svg" width="23%" />
+  <img alt="Portfolio" src="profile/cards/link-2-dark.svg" width="24.4%" />
 </picture></a>
 <a href="mailto:kush2012bhardwaj@gmail.com"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg" />
-  <img alt="Email" src="profile/cards/link-3-dark.svg" width="23%" />
+  <img alt="Email" src="profile/cards/link-3-dark.svg" width="24.4%" />
 </picture></a>
 
 <picture>

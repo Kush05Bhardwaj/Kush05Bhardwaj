@@ -918,20 +918,20 @@ ${pic("about", "About me — git log", "100%")}
 
 ${pic("stack", "Tech stack", "100%")}
 
-${pic("stats", "GitHub stats", "49%")}
-${pic("languages", "Most used languages", "49%")}
+${pic("stats", "GitHub stats", "49.6%")}
+${pic("languages", "Most used languages", "49.6%")}
 
 ${pic("streak", "Contribution streak", "100%")}
 
 ${pic("projects-heading", "Projects", "100%")}
 
-${linkedPic(config.projects[0].url, "project-0", config.projects[0].name, "49%")}
-${linkedPic(config.projects[1].url, "project-1", config.projects[1].name, "49%")}
+${linkedPic(config.projects[0].url, "project-0", config.projects[0].name, "49.6%")}
+${linkedPic(config.projects[1].url, "project-1", config.projects[1].name, "49.6%")}
 
-${linkedPic(config.projects[2].url, "project-2", config.projects[2].name, "49%")}
-${linkedPic(config.projects[3].url, "project-3", config.projects[3].name, "49%")}
+${linkedPic(config.projects[2].url, "project-2", config.projects[2].name, "49.6%")}
+${linkedPic(config.projects[3].url, "project-3", config.projects[3].name, "49.6%")}
 
-${config.links.map((l, i) => linkedPic(l.url, `link-${i}`, l.label, "23%")).join("\n")}
+${config.links.map((l, i) => linkedPic(l.url, `link-${i}`, l.label, "24.4%")).join("\n")}
 
 ${pic("footer", "git push origin main — Everything up-to-date", "100%")}
 
