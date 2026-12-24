@@ -27,8 +27,6 @@ const data = fetchedData || buildSampleData();
 
 const THEMES = {
   light: {
-    outer: "#EDE6FF",
-    outerBorder: "#B89FF0",
     card: "#F7F4FF",
     cardInner: "#EDE6FF",
     border: "#D3C4F5",
@@ -40,8 +38,6 @@ const THEMES = {
     portraitShades: ["#E9E0FA", "#D3C4F5", "#A882E6", "#7B2CBF", "#5A189A", "#3C096C", "#160D30"]
   },
   dark: {
-    outer: "#070412",
-    outerBorder: "#3D2970",
     card: "#0D081C",
     cardInner: "#150E2B",
     border: "#2E1F54",
@@ -884,94 +880,6 @@ for (const [filename, svg] of cardsToWrite) {
   await fs.writeFile(path.join(cardsDir, filename), svg, "utf8");
 }
 
-function getSvgDims(svg) {
-  const w = Number(svg.match(/width="(\d+)"/)?.[1] || 1280);
-  const h = Number(svg.match(/height="(\d+)"/)?.[1] || 200);
-  return { w, h };
-}
-
-function stripOuterFontFace(svg) {
-  return svg.replace(/@font-face\s*\{[\s\S]*?\}\s*@font-face\s*\{[\s\S]*?\}/g, "");
-}
-
-async function renderCompositeProfile(themeName, map) {
-  const t = THEMES[themeName];
-  const pad = 24;
-  const gap = 16;
-  const width = 1280 + pad * 2;
-
-  const allText = [
-    config.headerName,
-    config.role,
-    config.location,
-    config.username,
-    ...config.about.map((c) => `${c.hash || ""}${c.message}${c.date}`),
-    ...config.stack,
-    ...config.projects.map((p) => `${p.name}${p.description}${p.language}${p.tags.join("")}`),
-    ...config.links.map((l) => l.label),
-    "GitHub Stats Languages Streak Total Contributions Current Streak Longest Streak Projects Selected work & open-source git log --graph --all ls ~/stack | wc -l git push origin main Everything up-to-date"
-  ].join("");
-  const fontCss = await fontCssForText(allText);
-
-  let y = pad;
-  const layers = [];
-
-  const addFull = (key) => {
-    const svg = stripOuterFontFace(map.get(`${key}-${themeName}.svg`));
-    const { w, h } = getSvgDims(svg);
-    layers.push(svg.replace("<svg ", `<svg x="${pad}" y="${y}" `));
-    y += h + gap;
-  };
-
-  const addPair = (k1, k2) => {
-    const s1 = stripOuterFontFace(map.get(`${k1}-${themeName}.svg`));
-    const s2 = stripOuterFontFace(map.get(`${k2}-${themeName}.svg`));
-    const d1 = getSvgDims(s1);
-    const d2 = getSvgDims(s2);
-    layers.push(s1.replace("<svg ", `<svg x="${pad}" y="${y}" `));
-    layers.push(s2.replace("<svg ", `<svg x="${pad + 650}" y="${y}" `));
-    y += Math.max(d1.h, d2.h) + gap;
-  };
-
-  addFull("header");
-  addFull("about");
-  addFull("stack");
-  addPair("stats", "languages");
-  addFull("streak");
-  addFull("projects-heading");
-  addPair("project-0", "project-1");
-  addPair("project-2", "project-3");
-
-  // 4 link cards evenly spaced across 1280px (4*295 = 1180, 3 gaps of 33.33px)
-  const linkXs = [pad, pad + 328, pad + 657, pad + 985];
-  let maxLinkH = 84;
-  for (let i = 0; i < config.links.length; i += 1) {
-    const ls = stripOuterFontFace(map.get(`link-${i}-${themeName}.svg`));
-    const d = getSvgDims(ls);
-    maxLinkH = Math.max(maxLinkH, d.h);
-    layers.push(ls.replace("<svg ", `<svg x="${linkXs[i]}" y="${y}" `));
-  }
-  y += maxLinkH + gap;
-
-  addFull("footer");
-  const totalHeight = y - gap + pad;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${totalHeight}" viewBox="0 0 ${width} ${totalHeight}" fill="none">
-  <style>
-    ${fontCss}
-    * { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-  </style>
-  <rect x="1.5" y="1.5" width="${width - 3}" height="${totalHeight - 3}" rx="24" fill="${t.outer}" stroke="${t.outerBorder}" stroke-width="2" />
-  ${layers.join("\n  ")}
-</svg>`;
-}
-
-const cardMap = new Map(cardsToWrite);
-for (const theme of ["light", "dark"]) {
-  const compositeSvg = await renderCompositeProfile(theme, cardMap);
-  await fs.writeFile(path.join(cardsDir, `profile-${theme}.svg`), compositeSvg, "utf8");
-}
-
 function pic(name, alt, width) {
   return `<picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg" />
@@ -980,9 +888,34 @@ function pic(name, alt, width) {
 </picture>`;
 }
 
+function linkedPic(href, name, alt, width) {
+  return `<a href="${esc(href)}">${pic(name, alt, width)}</a>`;
+}
+
 const readme = `<div align="center">
 
-${pic("profile", `${config.headerName} — ${config.role}`, "100%")}
+${pic("header", `${config.headerName} — ${config.role}`, "100%")}
+
+${pic("about", "About me — git log", "100%")}
+
+${pic("stack", "Tech stack", "100%")}
+
+${pic("stats", "GitHub stats", "49%")}
+${pic("languages", "Most used languages", "49%")}
+
+${pic("streak", "Contribution streak", "100%")}
+
+${pic("projects-heading", "Projects", "100%")}
+
+${linkedPic(config.projects[0].url, "project-0", config.projects[0].name, "49%")}
+${linkedPic(config.projects[1].url, "project-1", config.projects[1].name, "49%")}
+
+${linkedPic(config.projects[2].url, "project-2", config.projects[2].name, "49%")}
+${linkedPic(config.projects[3].url, "project-3", config.projects[3].name, "49%")}
+
+${config.links.map((l, i) => linkedPic(l.url, `link-${i}`, l.label, "23%")).join("\n")}
+
+${pic("footer", "git push origin main — Everything up-to-date", "100%")}
 
 </div>
 `;
@@ -1010,13 +943,59 @@ const previewHtml = `<!doctype html>
   <div class="col light">
     <h2>Light Mode</h2>
     <div class="wrap">
-      <img src="./cards/profile-light.svg" width="100%" alt="Profile Light" />
+      <img src="./cards/header-light.svg" width="100%" alt="Header" />
+      <img src="./cards/about-light.svg" width="100%" alt="About" />
+      <img src="./cards/stack-light.svg" width="100%" alt="Stack" />
+      <div class="row">
+        <img src="./cards/stats-light.svg" width="49%" alt="Stats" />
+        <img src="./cards/languages-light.svg" width="49%" alt="Languages" />
+      </div>
+      <img src="./cards/streak-light.svg" width="100%" alt="Streak" />
+      <img src="./cards/projects-heading-light.svg" width="100%" alt="Projects" />
+      <div class="row">
+        <img src="./cards/project-0-light.svg" width="49%" alt="Project 0" />
+        <img src="./cards/project-1-light.svg" width="49%" alt="Project 1" />
+      </div>
+      <div class="row">
+        <img src="./cards/project-2-light.svg" width="49%" alt="Project 2" />
+        <img src="./cards/project-3-light.svg" width="49%" alt="Project 3" />
+      </div>
+      <div class="row">
+        <img src="./cards/link-0-light.svg" width="23%" alt="Link 0" />
+        <img src="./cards/link-1-light.svg" width="23%" alt="Link 1" />
+        <img src="./cards/link-2-light.svg" width="23%" alt="Link 2" />
+        <img src="./cards/link-3-light.svg" width="23%" alt="Link 3" />
+      </div>
+      <img src="./cards/footer-light.svg" width="100%" alt="Footer" />
     </div>
   </div>
   <div class="col dark">
     <h2>Dark Mode</h2>
     <div class="wrap">
-      <img src="./cards/profile-dark.svg" width="100%" alt="Profile Dark" />
+      <img src="./cards/header-dark.svg" width="100%" alt="Header" />
+      <img src="./cards/about-dark.svg" width="100%" alt="About" />
+      <img src="./cards/stack-dark.svg" width="100%" alt="Stack" />
+      <div class="row">
+        <img src="./cards/stats-dark.svg" width="49%" alt="Stats" />
+        <img src="./cards/languages-dark.svg" width="49%" alt="Languages" />
+      </div>
+      <img src="./cards/streak-dark.svg" width="100%" alt="Streak" />
+      <img src="./cards/projects-heading-dark.svg" width="100%" alt="Projects" />
+      <div class="row">
+        <img src="./cards/project-0-dark.svg" width="49%" alt="Project 0" />
+        <img src="./cards/project-1-dark.svg" width="49%" alt="Project 1" />
+      </div>
+      <div class="row">
+        <img src="./cards/project-2-dark.svg" width="49%" alt="Project 2" />
+        <img src="./cards/project-3-dark.svg" width="49%" alt="Project 3" />
+      </div>
+      <div class="row">
+        <img src="./cards/link-0-dark.svg" width="23%" alt="Link 0" />
+        <img src="./cards/link-1-dark.svg" width="23%" alt="Link 1" />
+        <img src="./cards/link-2-dark.svg" width="23%" alt="Link 2" />
+        <img src="./cards/link-3-dark.svg" width="23%" alt="Link 3" />
+      </div>
+      <img src="./cards/footer-dark.svg" width="100%" alt="Footer" />
     </div>
   </div>
 </body>
